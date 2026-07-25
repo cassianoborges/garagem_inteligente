@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    @apply bg-surface-900 text-white;
+    font-family: 'Inter', system-ui, sans-serif;
+    height: 100%;
+    overscroll-behavior: none;
+  }
+
+  #root {
+    min-height: 100dvh;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+    @apply bg-surface-900;
+  }
+
+  input, textarea, select {
+    @apply bg-surface-700 border border-surface-500 rounded-xl text-white placeholder-white/30;
+    outline: none !important;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    @apply border-brand-500 ring-2 ring-brand-500/20;
+  }
+}
+
+@layer components {
+  /* Scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Page transitions */
+  .page-enter {
+    animation: slideUp 0.25s ease-out;
+  }
+
+  /* Glass card */
+  .glass {
+    background: rgba(30, 30, 40, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Safe area padding */
+  .safe-top    { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+  /* Tap feedback */
+  .tap-scale {
+    transition: transform 0.1s ease;
+  }
+  .tap-scale:active {
+    transform: scale(0.97);
+  }
+
+  /* Skeleton */
+  .skeleton {
+    @apply bg-surface-600 rounded-xl animate-pulse;
+  }
+
+  /* Status badge */
+  .badge {
+    @apply text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+}
+
+/* Custom scrollbar for desktop */
+@media (min-width: 481px) {
+  #root {
+    box-shadow: 0 0 60px rgba(0,0,0,0.8);
+    border-left: 1px solid rgba(255,255,255,0.04);
+    border-right: 1px solid rgba(255,255,255,0.04);
+  }
+}
